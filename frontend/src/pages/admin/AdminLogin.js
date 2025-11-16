@@ -37,10 +37,9 @@ const AdminLogin = () => {
           <img 
             src="https://customer-assets.emergentagent.com/job_254a83a8-be5e-4149-b986-3bf541781ec0/artifacts/xkgl6agl_imagem_2025-11-16_141833061-removebg-preview.png" 
             alt="SAAU" 
-            className="h-20 w-auto mx-auto mb-4"
+            className="h-24 w-auto mx-auto mb-6"
           />
           <h1 className="text-3xl font-bold text-white">Painel Administrativo</h1>
-          <p className="text-gray-400 mt-2">SAAU - Umuarama/PR</p>
         </div>
 
         <Card>
