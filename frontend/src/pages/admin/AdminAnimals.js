@@ -423,6 +423,98 @@ const AdminAnimals = () => {
                 />
               </div>
 
+              {/* Upload de Fotos */}
+              <div className="border-2 border-dashed border-gray-300 rounded-lg p-6">
+                <Label className="block mb-3">Fotos do Animal</Label>
+                
+                {editingAnimal && (
+                  <div className="mb-4">
+                    <p className="text-sm text-gray-600 mb-3">Fotos atuais:</p>
+                    {editingAnimal.photos && editingAnimal.photos.length > 0 ? (
+                      <div className="grid grid-cols-4 gap-2">
+                        {editingAnimal.photos.map((photo, idx) => (
+                          <div key={idx} className="relative">
+                            <img
+                              src={`${BACKEND_URL}${photo}`}
+                              alt={`Foto ${idx + 1}`}
+                              className="w-full h-24 object-cover rounded-lg"
+                            />
+                          </div>
+                        ))}
+                      </div>
+                    ) : (
+                      <p className="text-sm text-gray-500">Nenhuma foto cadastrada</p>
+                    )}
+                  </div>
+                )}
+
+                <div className="flex items-center justify-center">
+                  <label className="flex flex-col items-center px-4 py-3 bg-white text-[#F5B800] rounded-lg border-2 border-[#F5B800] cursor-pointer hover:bg-[#FFF9E6] transition-colors">
+                    <Upload className="mb-2" size={24} />
+                    <span className="text-sm font-semibold">
+                      {editingAnimal ? 'Adicionar Nova Foto' : 'Selecionar Foto'}
+                    </span>
+                    <span className="text-xs text-gray-500 mt-1">Máximo 5MB</span>
+                    <input
+                      id={editingAnimal ? `photo-upload-${editingAnimal.id}` : 'photo-upload-new'}
+                      type="file"
+                      accept="image/*"
+                      className="hidden"
+                      onChange={(e) => {
+                        if (editingAnimal) {
+                          handleFileSelect(e, editingAnimal.id);
+                        } else {
+                          const file = e.target.files[0];
+                          if (file) {
+                            if (file.size > MAX_FILE_SIZE) {
+                              toast.error('Foto muito grande! Máximo 5MB');
+                              return;
+                            }
+                            const reader = new FileReader();
+                            reader.onloadend = () => {
+                              setPhotoPreview(reader.result);
+                            };
+                            reader.readAsDataURL(file);
+                          }
+                        }
+                      }}
+                      disabled={uploadingPhoto}
+                    />
+                  </label>
+                </div>
+
+                {photoPreview && !editingAnimal && (
+                  <div className="mt-4">
+                    <p className="text-sm text-gray-600 mb-2">Preview:</p>
+                    <div className="relative inline-block">
+                      <img
+                        src={photoPreview}
+                        alt="Preview"
+                        className="w-32 h-32 object-cover rounded-lg"
+                      />
+                      <button
+                        type="button"
+                        onClick={() => {
+                          setPhotoPreview(null);
+                          const input = document.getElementById('photo-upload-new');
+                          if (input) input.value = '';
+                        }}
+                        className="absolute -top-2 -right-2 bg-red-500 text-white rounded-full p-1 hover:bg-red-600"
+                      >
+                        <X size={16} />
+                      </button>
+                    </div>
+                  </div>
+                )}
+
+                {uploadingPhoto && (
+                  <div className="mt-3 text-center">
+                    <div className="inline-block w-6 h-6 border-4 border-[#F5B800] border-t-transparent rounded-full animate-spin"></div>
+                    <p className="text-sm text-gray-600 mt-2">Enviando foto...</p>
+                  </div>
+                )}
+              </div>
+
               <div className="flex space-x-4">
                 <Button
                   type="button"
