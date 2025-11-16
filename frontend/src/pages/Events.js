@@ -7,7 +7,7 @@ import { format } from 'date-fns';
 import { ptBR } from 'date-fns/locale';
 
 const BACKEND_URL = process.env.REACT_APP_BACKEND_URL;
-const API = \`\${BACKEND_URL}/api`;
+const API = `${BACKEND_URL}/api`;
 
 const Events = () => {
   const [events, setEvents] = useState([]);
