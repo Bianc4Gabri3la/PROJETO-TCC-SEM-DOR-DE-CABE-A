@@ -34,16 +34,13 @@ const AdminLayout = ({ children }) => {
       {/* Sidebar */}
       <aside className="admin-sidebar">
         <div className="p-6">
-          <Link to="/admin/dashboard" className="flex items-center space-x-3 mb-8">
+          <Link to="/admin/dashboard" className="mb-8 block">
             <img 
               src="https://customer-assets.emergentagent.com/job_254a83a8-be5e-4149-b986-3bf541781ec0/artifacts/xkgl6agl_imagem_2025-11-16_141833061-removebg-preview.png" 
               alt="SAAU" 
-              className="h-10 w-auto"
+              className="h-14 w-auto mb-2"
             />
-            <div>
-              <h1 className="text-lg font-bold">SAAU Admin</h1>
-              <p className="text-xs text-gray-400">{user?.name}</p>
-            </div>
+            <p className="text-xs text-gray-400">{user?.name}</p>
           </Link>
 
           <nav className="space-y-2">
