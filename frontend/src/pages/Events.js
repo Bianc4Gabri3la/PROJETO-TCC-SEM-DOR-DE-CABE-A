@@ -19,7 +19,7 @@ const Events = () => {
 
   const fetchEvents = async () => {
     try {
-      const response = await axios.get(\`\${API}/events\`);
+      const response = await axios.get(`${API}/events`);
       setEvents(response.data);
     } catch (error) {
       console.error('Erro ao carregar eventos:', error);

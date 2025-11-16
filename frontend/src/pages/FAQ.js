@@ -95,7 +95,7 @@ const FAQ = () => {
               <h2 className="text-2xl font-bold text-[#2D2D2D] mb-6">{category.category}</h2>
               <Accordion type="single" collapsible className="space-y-4">
                 {category.questions.map((item, qIdx) => (
-                  <AccordionItem key={qIdx} value={\`item-\${idx}-\${qIdx}\`} className="bg-white border border-gray-200 rounded-xl px-6">
+                  <AccordionItem key={qIdx} value={`item-${idx}-${qIdx}`} className="bg-white border border-gray-200 rounded-xl px-6">
                     <AccordionTrigger className="text-left font-semibold text-[#2D2D2D] hover:text-[#F5B800]">
                       {item.q}
                     </AccordionTrigger>

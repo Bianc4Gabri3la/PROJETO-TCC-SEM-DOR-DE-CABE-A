@@ -5,7 +5,7 @@ import Footer from '../components/Footer';
 import { Heart } from 'lucide-react';
 
 const BACKEND_URL = process.env.REACT_APP_BACKEND_URL;
-const API = \`\${BACKEND_URL}/api`;
+const API = `${BACKEND_URL}/api`;
 
 const API = `${BACKEND_URL}/api`;
   const [stories, setStories] = useState([]);
@@ -17,7 +17,7 @@ const API = `${BACKEND_URL}/api`;
 
   const fetchStories = async () => {
     try {
-      const response = await axios.get(\`\${API}/stories\`);
+      const response = await axios.get(`${API}/stories`);
       setStories(response.data);
     } catch (error) {
       console.error('Erro ao carregar histórias:', error);

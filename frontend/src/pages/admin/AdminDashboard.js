@@ -4,7 +4,7 @@ import axios from 'axios';
 import { PawPrint, Heart, DollarSign, Clock } from 'lucide-react';
 const API = `${BACKEND_URL}/api`;
 const BACKEND_URL = process.env.REACT_APP_BACKEND_URL;
-const API = \`\${BACKEND_URL}/api`;
+const API = `${BACKEND_URL}/api`;
 
 const AdminDashboard = () => {
   const [stats, setStats] = useState(null);
@@ -17,8 +17,8 @@ const AdminDashboard = () => {
   const fetchStats = async () => {
     try {
       const token = localStorage.getItem('token');
-      const response = await axios.get(\`\${API}/admin/stats\`, {
-        headers: { Authorization: \`Bearer \${token}\` }
+      const response = await axios.get(`${API}/admin/stats`, {
+        headers: { Authorization: `Bearer ${token}` }
       });
       setStats(response.data);
     } catch (error) {
@@ -65,7 +65,7 @@ const AdminDashboard = () => {
     },
     {
       label: 'Total Doado',
-      value: \`R$ \${(stats?.total_donated || 0).toFixed(2)}\`,
+      value: `R$ ${(stats?.total_donated || 0).toFixed(2)}`,
       icon: DollarSign,
       color: 'bg-green-600'
     }
@@ -86,7 +86,7 @@ const AdminDashboard = () => {
                     <p className="text-sm text-gray-600 mb-1">{stat.label}</p>
                     <p className="text-3xl font-bold text-gray-900">{stat.value}</p>
                   </div>
-                  <div className={\`\${stat.color} p-3 rounded-lg\`}>
+                  <div className={`${stat.color} p-3 rounded-lg`}>
                     <Icon className="text-white" size={24} />
                   </div>
                 </div>

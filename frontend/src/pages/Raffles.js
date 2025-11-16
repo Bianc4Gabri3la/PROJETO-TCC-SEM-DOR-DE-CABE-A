@@ -19,7 +19,7 @@ const Raffles = () => {
 
   const fetchRaffles = async () => {
     try {
-      const response = await axios.get(\`\${API}/raffles\`);
+      const response = await axios.get(`${API}/raffles`);
       setRaffles(response.data);
     } catch (error) {
       console.error('Erro ao carregar rifas:', error);
@@ -55,7 +55,7 @@ const Raffles = () => {
                   {raffle.prize_image && (
                     <div className="h-48 bg-gray-200">
                       <img
-                        src={\`\${BACKEND_URL}\${raffle.prize_image}\`}
+                        src={`${BACKEND_URL}${raffle.prize_image}`}
                         alt={raffle.title}
                         className="w-full h-full object-cover"
                       />
@@ -63,9 +63,9 @@ const Raffles = () => {
                   )}
                   <div className="p-6">
                     <div className="flex items-center justify-between mb-3">
-                      <span className={\`px-3 py-1 text-xs font-semibold rounded-full \${
+                      <span className={`px-3 py-1 text-xs font-semibold rounded-full ${
                         raffle.status === 'ativa' ? 'bg-green-100 text-green-700' : 'bg-gray-100 text-gray-700'
-                      }\`}>
+                      }`}>
                         {raffle.status === 'ativa' ? 'Ativa' : 'Encerrada'}
                       </span>
                     </div>
