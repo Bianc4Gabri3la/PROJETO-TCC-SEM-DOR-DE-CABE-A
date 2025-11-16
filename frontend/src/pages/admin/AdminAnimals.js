@@ -54,6 +54,60 @@ const AdminAnimals = () => {
     }
   };
 
+  const handlePhotoUpload = async (animalId, file) => {
+    if (!file) return;
+    
+    // Validar tamanho
+    if (file.size > MAX_FILE_SIZE) {
+      toast.error('Foto muito grande! Máximo 5MB');
+      return;
+    }
+    
+    // Validar tipo
+    if (!file.type.startsWith('image/')) {
+      toast.error('Apenas imagens são permitidas');
+      return;
+    }
+    
+    setUploadingPhoto(true);
+    
+    try {
+      const token = localStorage.getItem('token');
+      const formData = new FormData();
+      formData.append('file', file);
+      
+      await axios.post(`${API}/admin/animals/${animalId}/photos`, formData, {
+        headers: {
+          'Authorization': `Bearer ${token}`,
+          'Content-Type': 'multipart/form-data'
+        }
+      });
+      
+      toast.success('Foto adicionada com sucesso!');
+      fetchAnimals();
+    } catch (error) {
+      console.error('Erro ao fazer upload:', error);
+      toast.error('Erro ao adicionar foto');
+    } finally {
+      setUploadingPhoto(false);
+    }
+  };
+
+  const handleFileSelect = (e, animalId) => {
+    const file = e.target.files[0];
+    if (file) {
+      // Criar preview
+      const reader = new FileReader();
+      reader.onloadend = () => {
+        setPhotoPreview(reader.result);
+      };
+      reader.readAsDataURL(file);
+      
+      // Upload
+      handlePhotoUpload(animalId, file);
+    }
+  };
+
   const handleSubmit = async (e) => {
     e.preventDefault();
     
@@ -66,10 +120,18 @@ const AdminAnimals = () => {
         });
         toast.success('Animal atualizado com sucesso!');
       } else {
-        await axios.post(`${API}/admin/animals`, formData, {
+        const response = await axios.post(`${API}/admin/animals`, formData, {
           headers: { Authorization: `Bearer ${token}` }
         });
         toast.success('Animal cadastrado com sucesso!');
+        
+        // Se tiver preview de foto, fazer upload
+        if (photoPreview && response.data) {
+          const fileInput = document.getElementById('photo-upload-new');
+          if (fileInput && fileInput.files[0]) {
+            await handlePhotoUpload(response.data.id, fileInput.files[0]);
+          }
+        }
       }
       
       setShowForm(false);
