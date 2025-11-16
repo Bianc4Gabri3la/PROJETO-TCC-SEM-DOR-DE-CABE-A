@@ -24,16 +24,12 @@ const Header = () => {
       <div className="container mx-auto px-4">
         <div className="flex items-center justify-between py-4">
           {/* Logo */}
-          <Link to="/" className="flex items-center space-x-3">
+          <Link to="/" className="flex items-center">
             <img 
               src="https://customer-assets.emergentagent.com/job_254a83a8-be5e-4149-b986-3bf541781ec0/artifacts/xkgl6agl_imagem_2025-11-16_141833061-removebg-preview.png" 
               alt="SAAU Logo" 
-              className="h-12 w-auto"
+              className="h-16 w-auto"
             />
-            <div>
-              <h1 className="text-xl font-bold text-[#2D2D2D]">SAAU</h1>
-              <p className="text-xs text-gray-600">Umuarama/PR</p>
-            </div>
           </Link>
 
           {/* Desktop Navigation */}
