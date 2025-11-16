@@ -192,6 +192,7 @@ const AdminAnimals = () => {
       description: '',
       health_notes: ''
     });
+    setPhotoPreview(null);
   };
 
   const getStatusBadge = (status) => {
