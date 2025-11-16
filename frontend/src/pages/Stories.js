@@ -5,7 +5,7 @@ import Footer from '../components/Footer';
 import { Heart } from 'lucide-react';
 
 const BACKEND_URL = process.env.REACT_APP_BACKEND_URL;
-const API = \`\${BACKEND_URL}/api\`;
+const API = \`\${BACKEND_URL}/api`;
 
 const Stories = () => {
   const [stories, setStories] = useState([]);
