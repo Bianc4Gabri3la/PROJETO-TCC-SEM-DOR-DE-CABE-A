@@ -54,11 +54,11 @@ const AdminLayout = ({ children }) => {
                 <Link
                   key={item.path}
                   to={item.path}
-                  className={\`flex items-center space-x-3 px-4 py-3 rounded-lg transition-colors \${
+                  className={`flex items-center space-x-3 px-4 py-3 rounded-lg transition-colors ${
                     isActive
                       ? 'bg-[#F5B800] text-white'
                       : 'text-gray-300 hover:bg-gray-800'
-                  }\`}
+                  }`}
                 >
                   <Icon size={20} />
                   <span className="font-medium">{item.label}</span>
