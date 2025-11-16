@@ -10,7 +10,7 @@ import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '.
 import { toast } from 'sonner';
 
 const BACKEND_URL = process.env.REACT_APP_BACKEND_URL;
-const API = \`\${BACKEND_URL}/api\`;
+const API = `${BACKEND_URL}/api`;
 
 const AdminUsers = () => {
   const [users, setUsers] = useState([]);
@@ -30,8 +30,8 @@ const AdminUsers = () => {
   const fetchUsers = async () => {
     try {
       const token = localStorage.getItem('token');
-      const response = await axios.get(\`\${API}/admin/users\`, {
-        headers: { Authorization: \`Bearer \${token}\` }
+      const response = await axios.get(`${API}/admin/users`, {
+        headers: { Authorization: `Bearer ${token}` }
       });
       setUsers(response.data);
     } catch (error) {
@@ -46,8 +46,8 @@ const AdminUsers = () => {
     e.preventDefault();
     try {
       const token = localStorage.getItem('token');
-      await axios.post(\`\${API}/admin/users\`, formData, {
-        headers: { Authorization: \`Bearer \${token}\` }
+      await axios.post(`${API}/admin/users`, formData, {
+        headers: { Authorization: `Bearer ${token}` }
       });
       toast.success('Usuário criado com sucesso!');
       setShowForm(false);
@@ -63,8 +63,8 @@ const AdminUsers = () => {
     if (!window.confirm('Excluir este usuário?')) return;
     try {
       const token = localStorage.getItem('token');
-      await axios.delete(\`\${API}/admin/users/\${id}\`, {
-        headers: { Authorization: \`Bearer \${token}\` }
+      await axios.delete(`${API}/admin/users/${id}`, {
+        headers: { Authorization: `Bearer ${token}` }
       });
       toast.success('Usuário excluído!');
       fetchUsers();

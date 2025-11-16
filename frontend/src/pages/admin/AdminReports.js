@@ -9,7 +9,7 @@ import { Card, CardContent, CardHeader, CardTitle } from '../../components/ui/ca
 import { toast } from 'sonner';
 
 const BACKEND_URL = process.env.REACT_APP_BACKEND_URL;
-const API = \`\${BACKEND_URL}/api\`;
+const API = `${BACKEND_URL}/api`;
 
 const AdminReports = () => {
   const [loading, setLoading] = useState(false);
@@ -26,15 +26,15 @@ const AdminReports = () => {
       if (dateRange.start) params.append('start_date', dateRange.start);
       if (dateRange.end) params.append('end_date', dateRange.end);
       
-      const response = await axios.get(\`\${API}/admin/reports/\${type}?\${params}\`, {
-        headers: { Authorization: \`Bearer \${token}\` },
+      const response = await axios.get(`${API}/admin/reports/${type}?${params}`, {
+        headers: { Authorization: `Bearer ${token}` },
         responseType: 'blob'
       });
       
       const url = window.URL.createObjectURL(new Blob([response.data]));
       const link = document.createElement('a');
       link.href = url;
-      link.setAttribute('download', \`relatorio_\${type}.csv\`);
+      link.setAttribute('download', `relatorio_${type}.csv`);
       document.body.appendChild(link);
       link.click();
       link.remove();
