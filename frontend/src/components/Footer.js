@@ -9,16 +9,12 @@ const Footer = () => {
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8 mb-8">
           {/* Logo e Sobre */}
           <div>
-            <div className="flex items-center space-x-3 mb-4">
+            <div className="mb-4">
               <img 
                 src="https://customer-assets.emergentagent.com/job_254a83a8-be5e-4149-b986-3bf541781ec0/artifacts/xkgl6agl_imagem_2025-11-16_141833061-removebg-preview.png" 
                 alt="SAAU Logo" 
-                className="h-12 w-auto"
+                className="h-16 w-auto"
               />
-              <div>
-                <h3 className="text-lg font-bold">SAAU</h3>
-                <p className="text-xs text-gray-400">Umuarama/PR</p>
-              </div>
             </div>
             <p className="text-sm text-gray-300 leading-relaxed">
               A SAAU - Sociedade de Amparo aos Animais de Umuarama atua no resgate e encaminhamento de cães e gatos para adoção responsável, promovendo o bem-estar animal em nossa região.
